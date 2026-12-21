@@ -1,0 +1,24 @@
+# Core scientific stack.
+# These pins match the environment used for the reported runs. If your CUDA driver
+# needs a different PyTorch build, install that wheel first and keep the rest pinned.
+torch==2.0.1
+numpy==1.23.5
+scipy==1.10.1
+scikit-learn==1.2.2
+matplotlib==3.7.2
+tqdm==4.66.1
+
+# Required by the baseline scripts.
+einops==0.6.1
+PyYAML==6.0.1
+h5py==3.9.0
+
+# Required only to regenerate the Navier-Stokes data (finite-element solver).
+# The archived runs used ngsolve 6.2; any 6.2.x release should be compatible.
+ngsolve>=6.2.2105
+
+# tltorch is imported at module level by baselines/models/core.py, which every `from models import
+# ...` in the baseline scripts pulls in, so it is required (not only by the TFNO backbone).
+# wandb is guarded by try/except and only used when --log is passed, so it stays optional.
+tltorch>=0.6
+wandb>=0.15
